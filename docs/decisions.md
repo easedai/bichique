@@ -36,6 +36,9 @@ Consequences:
 - The Toasty snapshot does not represent RLS, pgvector or seed rows.
 - Applied migrations are never edited; add a new migration for model changes and
   add policies for new tenant tables.
+- Toasty's optional MySQL driver declares SQLx as a dependency. It is not
+  enabled or compiled by bichique (`cargo tree -i sqlx` prints nothing), but
+  Cargo may list it as an optional transitive package in `Cargo.lock`.
 
 ## 0003 — jiff timestamps
 
