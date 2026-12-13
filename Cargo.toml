@@ -44,10 +44,10 @@ tracing = "=0.1.44"
 tracing-subscriber = { version = "=0.3.23", features = ["env-filter"] }
 uuid = { version = "=1.29.3", features = ["serde", "v7"] }
 
-bichique-control = { path = "crates/bichique-control" }
-bichique-core = { path = "crates/bichique-core" }
-bichique-proto = { path = "crates/bichique-proto" }
-bichique-runner = { path = "crates/bichique-runner" }
+bichique-control = { version = "0.1.0", path = "crates/bichique-control" }
+bichique-core = { version = "0.1.0", path = "crates/bichique-core" }
+bichique-proto = { version = "0.1.0", path = "crates/bichique-proto" }
+bichique-runner = { version = "0.1.0", path = "crates/bichique-runner" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

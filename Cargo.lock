@@ -301,6 +301,7 @@ checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 name = "bichique-control"
 version = "0.1.0"
 dependencies = [
+ "async-trait",
  "bichique-proto",
  "jiff",
  "serde_json",
@@ -320,7 +321,6 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.21",
  "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -329,9 +329,9 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "bichique-proto",
+ "jiff",
  "thiserror 2.0.21",
  "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -366,7 +366,6 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.21",
  "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -381,6 +380,7 @@ dependencies = [
  "crossterm",
  "futures",
  "ratatui",
+ "serde_json",
  "tokio",
  "tracing",
  "tracing-subscriber",
