@@ -11,6 +11,7 @@ services:
       - "${BICHIQUE_POSTGRES_PORT:-5432}:5432"
     volumes:
       - bichique-postgres:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U bichique -d bichique"]
       interval: 5s
