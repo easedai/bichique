@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg18
+    container_name: bichique-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bichique
+      POSTGRES_PASSWORD: bichique
+      POSTGRES_DB: bichique
+    ports:
+      - "${BICHIQUE_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - bichique-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bichique -d bichique"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  bichique-postgres:

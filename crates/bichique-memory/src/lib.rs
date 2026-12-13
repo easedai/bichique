@@ -1,0 +1,1 @@
+//! bichique memory library scaffold.

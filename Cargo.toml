@@ -1,0 +1,71 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+repository = "https://github.com/preskater/bichique"
+publish = false
+
+[workspace.dependencies]
+anyhow = "=1.0.105"
+async-trait = "=0.1.92"
+clap = { version = "=4.6.10", features = ["derive"] }
+crossterm = { version = "=0.29.0", features = ["event-stream"] }
+dotenvy = "=0.15.7"
+futures = "=0.3.34"
+jiff = { version = "=1.1.1", features = ["serde"] }
+ratatui = "=0.30.2"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+tempfile = "=3.27.0"
+thiserror = "=2.0.21"
+tokio = { version = "=1.54.2", features = [
+    "fs",
+    "macros",
+    "net",
+    "process",
+    "rt-multi-thread",
+    "signal",
+    "sync",
+    "time",
+] }
+toasty = { version = "=0.12.0", features = [
+    "jiff",
+    "migration",
+    "postgresql",
+    "serde",
+] }
+topcoat = "=0.12.1"
+tracing = "=0.1.44"
+tracing-subscriber = { version = "=0.3.23", features = ["env-filter"] }
+uuid = { version = "=1.29.3", features = ["serde", "v7"] }
+
+bichique-control = { path = "crates/bichique-control" }
+bichique-core = { path = "crates/bichique-core" }
+bichique-proto = { path = "crates/bichique-proto" }
+bichique-runner = { path = "crates/bichique-runner" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+doc_markdown = "allow"
+items_after_statements = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+needless_pass_by_value = "allow"
+similar_names = "allow"
+too_many_lines = "allow"
+unreadable_literal = "allow"
+wildcard_imports = "allow"

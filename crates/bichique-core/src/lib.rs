@@ -1,0 +1,1 @@
+//! bichique core library scaffold.

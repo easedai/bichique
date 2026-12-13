@@ -1,0 +1,27 @@
+[package]
+name = "bichique-web"
+description = "Topcoat web application for bichique teams, projects and sessions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "bichique-web"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+bichique-control.workspace = true
+bichique-proto.workspace = true
+dotenvy.workspace = true
+serde.workspace = true
+tokio.workspace = true
+topcoat.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

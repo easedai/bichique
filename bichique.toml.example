@@ -1,0 +1,15 @@
+# Example configuration for a future file-based loader.
+# The scaffold reads environment variables from .env instead.
+
+[server]
+bind = "127.0.0.1:3000"
+
+[database]
+url = "postgres://bichique:bichique@localhost:5432/bichique"
+auto_migrate = true
+
+[runner]
+worktree_root = ".worktrees"
+
+[protocol]
+version = 1
