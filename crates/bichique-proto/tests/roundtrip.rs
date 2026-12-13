@@ -176,6 +176,7 @@ fn control_messages_round_trip() {
         })
         .unwrap(),
         serde_json::to_value(ResolveApprovalRequest {
+            org_id,
             session_id: session.id,
             approval_id: ApprovalId::new(),
             decision: PermissionDecision::Allow,

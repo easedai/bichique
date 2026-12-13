@@ -217,6 +217,7 @@ pub struct ListSessionsResponse {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ResolveApprovalRequest {
+    pub org_id: OrgId,
     pub session_id: SessionId,
     pub approval_id: ApprovalId,
     pub decision: PermissionDecision,
