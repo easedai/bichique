@@ -18,8 +18,7 @@ impl CommandOutput {
     }
 }
 
-/// An isolated execution environment. Docker and Firecracker backends will
-/// implement this later; the scaffold only defines the contract.
+/// An isolated execution environment for one task.
 #[async_trait]
 pub trait Sandbox: Send + Sync {
     async fn exec(&self, command: &str) -> Result<CommandOutput>;

@@ -44,9 +44,40 @@ control plane yet.
 - the worktree is created from the repository's current `HEAD`
 - teardown removes the worktree but leaves the branch for review
 
-This keeps concurrent agents from sharing a working directory. Docker and
-Firecracker backends will provide stronger process/filesystem/network isolation
-later, but they keep the same one-task-per-environment rule.
+### Running a task in Docker
+
+Pass the task's `worktree.path()` and a trusted image name to
+`DockerSandbox::start`. The backend uses the Docker CLI and a local Linux
+daemon with the image already loaded (`--pull=never`). The worktree is the
+only host bind mount and is writable at `/workspace`, the initial working
+directory. The image root is read-only and `/tmp` is a disposable tmpfs.
+On Unix, processes run as the worktree owner's numeric UID and GID. The image
+must provide `sh`, `sleep`, `cat`, `mktemp`, `cp`, `mv` and `rm` on PATH.
+
+`DockerConfig::new(image)` uses one CPU, 512 MiB memory, a 30-second command
+deadline, a 15-minute container lifetime and no network. Supply
+`DockerNetwork::Bridge` only when the task's policy permits networking.
+Configure the limits before calling `start`. The sleeping entrypoint and
+Docker auto-removal bound the lifetime if the runner exits unexpectedly.
+
+`exec` returns the command's status, stdout and stderr, including nonzero
+exits. Each output stream is limited to 16 MiB. An operation that times out
+or exceeds that bound force-removes the container, including its processes.
+File methods transfer bytes through the container, accept workspace-relative
+UTF-8 paths and require an existing parent directory. They reject symlink
+leaves. Writes replace the destination after all bytes have been received.
+Call `teardown().await` before removing the worktree. Teardown preserves
+the host files and the branch.
+
+Run the live backend tests with a local Docker daemon:
+
+```sh
+docker pull alpine:3.22
+cargo test -p bichique-sandbox --test docker -- --ignored
+```
+
+Set `BICHIQUE_TEST_DOCKER_IMAGE` to use another loaded image with the
+utilities above and `hostname`. The runner demo remains scripted.
 
 ## Memory model
 

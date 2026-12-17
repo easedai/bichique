@@ -4,9 +4,8 @@ bichique is an AI coding harness for developer teams. It runs coding agents in
 isolated worktrees, streams a typed event protocol, and keeps humans in control
 of risky tool calls.
 
-> **Status:** scaffold only. The agent loop, real model providers and production
-> sandbox backends are intentionally not implemented yet. The demo session uses a
-> scripted fake provider.
+> **Status:** the demo session uses a scripted fake provider. The Docker sandbox
+> is available as a library for callers that execute tasks in a local worktree.
 
 ## What is in the box
 
@@ -14,7 +13,7 @@ of risky tool calls.
 |---|---|
 | `bichique-proto` | Versioned serde types: IDs, session events, control-plane requests and memory/policy types. |
 | `bichique-core` | `Tool`, `ModelProvider`, `PermissionEngine` and `AgentSession` abstractions plus a deterministic demo. |
-| `bichique-sandbox` | `Sandbox` trait and a real git-worktree manager. Docker/Firecracker come later. |
+| `bichique-sandbox` | `Sandbox` trait, git-worktree manager and Docker execution backend. |
 | `bichique-memory` | `MemoryStore` trait and an ACL-enforcing in-memory implementation. |
 | `bichique-runner` | Runner library and demo binary that prints session events as JSONL. |
 | `bichique-control` | Toasty/PostgreSQL control plane: orgs, teams, projects, tasks, sessions, policies, audit and memory metadata. |
